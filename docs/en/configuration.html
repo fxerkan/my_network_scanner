@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · MyNeS Docs</title>
+<meta name="description" content="Ports, environment variables, the .env file, credentials, and authentication.">
+<link rel="canonical" href="https://mynes.fxerkan.com/en/configuration.html">
+<link rel="alternate" hreflang="en" href="https://mynes.fxerkan.com/en/configuration.html"><link rel="alternate" hreflang="tr" href="https://mynes.fxerkan.com/tr/configuration.html"><link rel="alternate" hreflang="x-default" href="https://mynes.fxerkan.com/en/configuration.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Configuration">
+<meta property="og:description" content="Ports, environment variables, the .env file, credentials, and authentication.">
+<meta property="og:url" content="https://mynes.fxerkan.com/en/configuration.html">
+<meta property="og:image" content="https://mynes.fxerkan.com/assets/feature-graphic.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6bff">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/docs/docs.css">
+<script>try{var t=localStorage.getItem('mynes-docs-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Configuration", "description": "Ports, environment variables, the .env file, credentials, and authentication.", "inLanguage": "en", "url": "https://mynes.fxerkan.com/en/configuration.html", "isPartOf": {"@type": "WebSite", "name": "MyNeS — My Network Scanner", "url": "https://mynes.fxerkan.com/"}}</script>
+</head>
+<body data-locale="en" data-copy="Copy" data-copied="Copied" data-noresults="No results">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="./"><img src="../assets/logo.svg" alt="" width="28" height="28"><span>MyNeS <em>Docs</em></span></a>
+  <div class="search">
+    <label class="search-box"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search" placeholder="Search docs…" aria-label="Search docs…" autocomplete="off"></label>
+    <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+  </div>
+  <nav class="top-links">
+    <a class="hide-sm" href="../">Home</a>
+    <a class="icon-btn" href="https://github.com/fxerkan/my_network_scanner" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <span class="lang"><a href="../en/configuration.html" hreflang="en" lang="en" aria-current="true" class="active">EN</a><a href="../tr/configuration.html" hreflang="tr" lang="tr">TR</a></span>
+    <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
+  </nav>
+</header>
+<div class="overlay" hidden></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav aria-label="Docs"><div class="nav-group"><p class="nav-title">Getting started</p><ul><li><a href="./">Overview</a></li><li><a href="installation.html">Installation</a></li><li><a href="configuration.html" aria-current="page" class="active">Configuration</a></li></ul></div><div class="nav-group"><p class="nav-title">Using MyNeS</p><ul><li><a href="features.html">Features</a></li><li><a href="integrations.html">Integrations &amp; API</a></li><li><a href="mobile.html">Mobile app</a></li><li><a href="comparison.html">MyNeS vs. alternatives</a></li></ul></div><div class="nav-group"><p class="nav-title">Help</p><ul><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div class="nav-group nav-extra"><ul><li><a href="../">Home</a></li><li><a href="https://github.com/fxerkan/my_network_scanner" rel="noopener">GitHub</a></li></ul></div>
+    </nav>
+  </aside>
+  <main id="content" class="content">
+    <article class="prose">
+      <h1>Configuration</h1>
+      <p class="lead">Ports, environment variables, the .env file, credentials, and authentication.</p>
+      <details class="toc-mobile"><summary>On this page</summary><ul><li class="toc-l2"><a href="#the-env-file">The .env file</a></li><li class="toc-l2"><a href="#core-environment-variables">Core environment variables</a></li><li class="toc-l2"><a href="#credentials--the-master-password">Credentials &amp;amp; the master password</a></li><li class="toc-l2"><a href="#authentication">Authentication</a></li><li class="toc-l2"><a href="#persistence--volumes">Persistence &amp;amp; volumes</a></li><li class="toc-l2"><a href="#ai-assisted-identification-optional">AI-assisted identification (optional)</a></li></ul></details>
+<h2 id="the-env-file"><a class="anchor" href="#the-env-file" aria-hidden="true">#</a>The <code>.env</code> file</h2>
+<p>MyNeS loads a <code>.env</code> file from the repo root on every entry point — the web app, <code>python -m mynes</code>, the tray icon and standalone scripts all pick it up. <strong>Real environment variables always win over the file.</strong> <code>.env</code> is gitignored; never commit it.</p>
+<div class="code"><span class="code-lang">bash</span><pre><code class="language-bash"># .env
+MYNES_PORT=5883
+HA_URL=http://homeassistant.local:8123
+HA_TOKEN=your-long-lived-token</code></pre></div>
+<h2 id="core-environment-variables"><a class="anchor" href="#core-environment-variables" aria-hidden="true">#</a>Core environment variables</h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>MYNES_PORT</code></td><td><code>5883</code></td><td>Web UI / API port</td></tr><tr><td><code>MYNES_HOME</code></td><td>package dir</td><td>Override the base directory</td></tr><tr><td><code>MYNES_CONFIG_DIR</code></td><td><code>config/</code></td><td>Override the config directory</td></tr><tr><td><code>MYNES_DATA_DIR</code></td><td><code>data/</code></td><td>Override the data directory</td></tr><tr><td><code>MYNES_PASSWORD</code></td><td>auto</td><td>Master password for credential encryption</td></tr><tr><td><code>MYNES_AUTH_ENABLED</code></td><td>off</td><td>Turn the web login gate on/off</td></tr><tr><td><code>HA_URL</code></td><td>—</td><td>Home Assistant base URL</td></tr><tr><td><code>HA_TOKEN</code></td><td>—</td><td>Home Assistant long-lived access token</td></tr></tbody></table></div>
+<h2 id="credentials--the-master-password"><a class="anchor" href="#credentials--the-master-password" aria-hidden="true">#</a>Credentials &amp; the master password</h2>
+<p>Device credentials are encrypted with <strong>Fernet + PBKDF2-HMAC-SHA256</strong> (100k iterations). The master password comes from <code>MYNES_PASSWORD</code> or from <code>config/.master_password</code> (gitignored, mode 600), which is <strong>auto-generated if absent</strong>.</p>
+<div class="callout callout-warning"><p><strong>Warning —</strong> <code>config/config.json</code> is tracked in git. <strong>Secrets must never be written there.</strong> Keep them in <code>.env</code>, <code>MYNES_PASSWORD</code>, or the gitignored master-password file.</p></div>
+<h2 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true">#</a>Authentication</h2>
+<p>The web login gate is controlled by <code>MYNES_AUTH_ENABLED</code>. When set to <code>true</code> / <code>1</code> / <code>on</code>, MyNeS requires a login; when unset or <code>false</code> / <code>0</code> / <code>off</code>, the UI is open (fine for a trusted LAN).</p>
+<div class="callout callout-note"><p>Running locally for testing and hitting a login wall? Clear the <code>MYNES_AUTH_*</code> variables (or set <code>MYNES_AUTH_ENABLED=off</code>) to disable the gate.</p></div>
+<h2 id="persistence--volumes"><a class="anchor" href="#persistence--volumes" aria-hidden="true">#</a>Persistence &amp; volumes</h2>
+<p>Mount two directories so your data survives container restarts:</p>
+<ul><li><code>./data:/app/data</code> — the device store, scan history, alerts, monitor state</li><li><code>./config:/app/config</code> — <code>config.json</code> and the master-password file</li></ul>
+<p>Your manual edits (renames, tags, custom attributes, manual ports) are the source of truth: they're stored separately and <strong>re-applied after every scan</strong>, so no rescan overwrites them.</p>
+<h2 id="ai-assisted-identification-optional"><a class="anchor" href="#ai-assisted-identification-optional" aria-hidden="true">#</a>AI-assisted identification (optional)</h2>
+<p>"Identify with AI" is bring-your-own-key and entirely optional. Supply a key for <strong>Anthropic</strong>, <strong>OpenAI</strong> or <strong>OpenRouter</strong> in <strong>Settings</strong>, and MyNeS turns a device's raw fingerprint (MAC, open ports, banners, mDNS/SSDP records) into a confident name, type and OS guess. No key means the feature is simply hidden — everything else works.</p>
+    </article>
+    <nav class="prevnext"><a class="pn prev" href="installation.html"><span>Previous</span><strong>Installation</strong></a><a class="pn next" href="features.html"><span>Next</span><strong>Features</strong></a></nav>
+    <footer class="foot"><a href="https://github.com/fxerkan/my_network_scanner/edit/main/docs/en/configuration.mdx" rel="noopener">Edit this page on GitHub</a><span>MIT · MyNeS</span></footer>
+  </main>
+  <aside class="toc"><p class="nav-title">On this page</p><ul><li class="toc-l2"><a href="#the-env-file">The .env file</a></li><li class="toc-l2"><a href="#core-environment-variables">Core environment variables</a></li><li class="toc-l2"><a href="#credentials--the-master-password">Credentials &amp;amp; the master password</a></li><li class="toc-l2"><a href="#authentication">Authentication</a></li><li class="toc-l2"><a href="#persistence--volumes">Persistence &amp;amp; volumes</a></li><li class="toc-l2"><a href="#ai-assisted-identification-optional">AI-assisted identification (optional)</a></li></ul></aside>
+</div>
+<script src="../assets/docs/docs.js" defer></script>
+</body>
+</html>
