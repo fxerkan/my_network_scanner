@@ -9,7 +9,7 @@ community outreach copy lives in [`docs/OUTREACH.md`](../../docs/OUTREACH.md).
 | `umbrel/` | Umbrel | `mynes/` in `getumbrel/umbrel-apps` |
 | `runtipi/` | Runtipi | `apps/mynes/` in `runtipi/runtipi-appstore` |
 | `cosmos/` | Cosmos Cloud | `servapps/MyNeS/` in `azukaar/cosmos-servapps-official` |
-| `unraid/` | Unraid Community Applications | stays here — CA follows the `<TemplateURL>` |
+| `unraid/` | Unraid Community Applications | `templates/mynes.xml` in `fxerkan/unraid-templates` (listed via ca.unraid.net/submit) |
 | `portainer/` | Portainer App Templates | stays here — users add the raw URL |
 | `coolify/` | Coolify | `templates/compose/mynes.yaml` in `coollabsio/coolify` |
 | `homeassistant-addon/` | Home Assistant add-on | root of a dedicated add-on repo |

@@ -207,15 +207,19 @@ weeks, not days.
 
 **Manifest:** `deploy/marketplaces/unraid/mynes.xml`
 
-Unraid CA does not host templates; it indexes them from your own repo.
+Unraid CA does not host templates; it indexes a public GitHub repo submitted at
+<https://ca.unraid.net/submit> (the AppFeed issue route is closed). That repo is
+[`fxerkan/unraid-templates`](https://github.com/fxerkan/unraid-templates) ("FXerkan's Repository",
+auto-approved 2026-12-15): `ca_profile.xml` at the root, `templates/*.xml`, MIT `LICENSE`. It also
+lists concealer, DiskMan and DrivePinner. A dedicated repo, because the CA scanner expects every XML
+to be an app entry and this repo has `docs/sitemap.xml`.
 
-1. Keep `mynes.xml` where it is — `<TemplateURL>` already points at the raw GitHub URL in this
-   repo, which is what CA follows for updates.
-2. Add the repo to CA by posting in the
-   [Community Applications support thread](https://forums.unraid.net/topic/38582-plug-in-community-applications/),
-   or open a PR/issue at <https://github.com/Squidly271/AppFeed>.
-3. Create an Unraid forum support topic first — `<Support>` should ideally point at a forum
-   thread; a GitHub Issues link is accepted but flagged.
+1. Edit `mynes.xml` here, then copy it to `templates/mynes.xml` there and push. Its `<TemplateURL>`
+   points at the copy, which is what CA follows for updates; the next catalog build picks it up.
+2. Category values must come from the feed's `categories` list
+   (`applicationFeed.json` in Squidly271/AppFeed), e.g. `Network:Management`, `Tools:Utilities`.
+3. `<Support>` points at GitHub Issues. A forum support topic is recommended, not required; if one
+   is opened, point `<Support>` and `ca_profile.xml`'s `<Forum>` at it.
 4. Unraid users are the single best-fit audience for this app. Prioritise this one.
 
 ---
