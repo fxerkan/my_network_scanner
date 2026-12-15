@@ -10,11 +10,14 @@
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <PrivilegedReq>false</PrivilegedReq>
-  <ExtraParams>--cap-add=NET_ADMIN --cap-add=NET_RAW --restart=unless-stopped</ExtraParams>
+  <ExtraParams>--cap-add=NET_ADMIN --cap-add=NET_RAW</ExtraParams>
   <GitHub>https://github.com/fxerkan/my_network_scanner</GitHub>
-  <ReadMe>https://github.com/fxerkan/my_network_scanner#readme</ReadMe>
+  <ReadMe>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/README.md</ReadMe>
   <Support>https://github.com/fxerkan/my_network_scanner/issues</Support>
   <Project>https://github.com/fxerkan/my_network_scanner</Project>
+  <License>MIT</License>
+  <ExtraSearchTerms>network scanner lan arp nmap discovery inventory mdns ssdp zigbee zwave bluetooth matter home-assistant monitoring</ExtraSearchTerms>
+  <MinVer>6.10.0</MinVer>
   <Overview>
     MyNeS (My Network Scanner) discovers, identifies and monitors every device on your home network -
     including the ones an IP scan cannot see.&#13;
@@ -38,27 +41,34 @@
     namespace. NET_ADMIN and NET_RAW are added so MyNeS can send raw ARP frames; without them it
     falls back to a ping sweep plus the OS ARP cache and finds fewer devices.&#13;
     &#13;
+    MyNeS listens on the host network, so anyone on your LAN can reach it. Set Login Username and
+    Login Password to turn on the login gate.&#13;
+    &#13;
     After install, open http://[IP]:5883.
   </Requires>
   <WebUI>http://[IP]:[PORT:5883]</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/deploy/marketplaces/unraid/mynes.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/templates/mynes.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/assets/icon.png</Icon>
   <Screenshot>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/assets/screenshots/home-view.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/assets/screenshots/graph-view.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/fxerkan/my_network_scanner/main/assets/screenshots/monitoring-alerts.png</Screenshot>
-  <Date>2026-08-04</Date>
+  <Date>2026-12-15</Date>
   <Changes>
-### 1.4.0&#13;
-- Web Push notifications sent by MyNeS itself, plus a direct Home Assistant alert channel&#13;
-- Editable regex identification patterns&#13;
-- Settings and home-plan pass
+### 1.8.2&#13;
+- MYNES_AUTH_ENABLED: turn the login gate on from the template&#13;
+- Saveable default filters on the device list&#13;
+- Full changelog: https://github.com/fxerkan/my_network_scanner/blob/main/CHANGELOG.md
   </Changes>
 
   <Config Name="Web UI Port" Target="MYNES_PORT" Default="5883" Mode="tcp" Description="Port the MyNeS web interface listens on. Host networking is in use, so this is the real host port." Type="Variable" Display="always" Required="true" Mask="false">5883</Config>
 
+  <Config Name="Login Enabled" Target="MYNES_AUTH_ENABLED" Default="true|false" Description="Turn the login gate on. It engages once Login Username and Login Password are set." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="Login Username" Target="MYNES_AUTH_USERNAME" Default="" Description="Recommended. Username for the web UI." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Login Password" Target="MYNES_AUTH_PASSWORD" Default="" Description="Recommended. Password for the web UI (plaintext or a PBKDF2 hash)." Type="Variable" Display="always" Required="false" Mask="true"/>
+
   <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/mynes/data" Mode="rw" Description="Device inventory, scan history and alerts." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mynes/data</Config>
   <Config Name="Config" Target="/app/config" Default="/mnt/user/appdata/mynes/config" Mode="rw" Description="Configuration and encrypted credentials." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mynes/config</Config>
-  <Config Name="Docker Socket" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="Optional. Lets MyNeS name your containers and the docker networks behind the br-* bridges. Remove it to keep the Docker API out of MyNeS." Type="Path" Display="advanced" Required="false" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="Docker Socket" Target="/var/run/docker.sock" Default="" Mode="ro" Description="Optional, off by default. Set to /var/run/docker.sock to let MyNeS name your containers and the docker networks behind the br-* bridges. Read-only, but the Docker API still grants broad control - leave empty unless you want this." Type="Path" Display="advanced" Required="false" Mask="false"/>
 
   <Config Name="Master Password" Target="MYNES_PASSWORD" Default="" Description="Encrypts stored device credentials. Leave empty and MyNeS generates one on first start." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="MQTT Broker Host" Target="MYNES_MQTT_HOST" Default="" Description="Optional. Reads retained Zigbee2MQTT / Z-Wave JS / Tasmota / Home Assistant discovery topics - the only way to see radio devices." Type="Variable" Display="always" Required="false" Mask="false"/>
@@ -66,5 +76,4 @@
   <Config Name="MQTT Password" Target="MYNES_MQTT_PASSWORD" Default="" Description="Optional MQTT password." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Home Assistant URL" Target="HA_URL" Default="" Description="Optional. e.g. http://homeassistant.local:8123" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Home Assistant Token" Target="HA_TOKEN" Default="" Description="Optional long-lived access token." Type="Variable" Display="always" Required="false" Mask="true"/>
-  <Config Name="Timezone" Target="TZ" Default="Europe/Istanbul" Description="Container timezone." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>
